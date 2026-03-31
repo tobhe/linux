@@ -28,3 +28,10 @@ obj-$(CONFIG_USB_CDNSP_PCI)			+= cdnsp-pci.o
 obj-$(CONFIG_USB_CDNS3_TI)			+= cdns3-ti.o
 obj-$(CONFIG_USB_CDNS3_IMX)			+= cdns3-imx.o
 obj-$(CONFIG_USB_CDNS3_STARFIVE)		+= cdns3-starfive.o
+
+# CDNSP platform driver (for SoCs with integrated USBSSP)
+cdnsp-y						:= cdnsp-plat.o
+obj-$(CONFIG_USB_CDNSP)				+= cdnsp.o
+
+# CDNSP Sky1 glue layer
+obj-$(CONFIG_USB_CDNSP_SKY1)			+= cdnsp-sky1.o

@@ -110,6 +110,32 @@ config USB_CDNS3_STARFIVE
 	  If you choose to build this driver as module it will
 	  be dynamically linked and module will be called cdns3-starfive.ko
 
+config USB_CDNSP
+	tristate "Cadence USBSSP DRD Platform Driver"
+	depends on USB_CDNS3
+	default USB_CDNS3
+	help
+	  Say Y here if your system has a Cadence USBSSP dual-role controller
+	  on a platform bus (not PCI).
+
+	  This is required for SoCs with integrated CDNSP controllers.
+
+	  If you choose to build this driver as a module, the module will
+	  be called cdnsp.ko.
+
+config USB_CDNSP_SKY1
+	tristate "Cadence USBSSP support on CIX Sky1 SoC platforms"
+	depends on ARCH_CIX || COMPILE_TEST
+	default USB_CDNSP
+	help
+	  Say 'Y' or 'M' here if you are building for CIX Sky1 SoCs
+	  platforms that contain Cadence USBSSP controller core.
+
+	  e.g. Sky1 (Orion O6).
+
+	  If you choose to build this driver as module it will
+	  be dynamically linked and module will be called cdnsp-sky1.ko
+
 endif # USB_CDNS3
 
 endif # USB_CDNS_SUPPORT
