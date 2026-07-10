@@ -6,6 +6,7 @@
 #ifndef __PANTHOR_DEVICE_H__
 #define __PANTHOR_DEVICE_H__
 
+#include <linux/acpi.h>
 #include <linux/atomic.h>
 #include <linux/io-pgtable.h>
 #include <linux/regulator/consumer.h>
@@ -139,6 +140,12 @@ struct panthor_device {
 
 	/** @iomem: CPU mapping of the IOMEM region. */
 	void __iomem *iomem;
+
+	/** @sky1_rcsu_reg: Sky1 RCSU register mapping (optional). */
+	void __iomem *sky1_rcsu_reg;
+
+	/** @gpu_reset: Reset control for GPU (optional, Sky1). */
+	struct reset_control *gpu_reset;
 
 	/** @clks: GPU clocks. */
 	struct {
@@ -376,6 +383,8 @@ struct panthor_file {
 
 int panthor_device_init(struct panthor_device *ptdev);
 void panthor_device_unplug(struct panthor_device *ptdev);
+int panthor_device_suspend_noirq(struct device *dev);
+int panthor_device_resume_noirq(struct device *dev);
 
 /**
  * panthor_device_schedule_reset() - Schedules a reset operation
