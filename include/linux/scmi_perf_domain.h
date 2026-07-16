@@ -15,6 +15,7 @@
 int scmi_perf_domain_est_power(struct device *dev,
 			       unsigned long *rate, unsigned long *power);
 enum scmi_power_scale scmi_perf_domain_power_scale(struct device *dev);
+int scmi_perf_domain_freq_get(struct device *dev, unsigned long *rate);
 
 #else
 
@@ -28,6 +29,11 @@ static inline int scmi_perf_domain_est_power(struct device *dev,
 static inline enum scmi_power_scale scmi_perf_domain_power_scale(struct device *dev)
 {
 	return SCMI_POWER_BOGOWATTS;
+}
+
+static inline int scmi_perf_domain_freq_get(struct device *dev, unsigned long *rate)
+{
+	return -ENODEV;
 }
 
 #endif /* CONFIG_ARM_SCMI_PERF_DOMAIN */

@@ -318,6 +318,36 @@ enum scmi_power_scale scmi_perf_domain_power_scale(struct device *dev)
 }
 EXPORT_SYMBOL_GPL(scmi_perf_domain_power_scale);
 
+/**
+ * scmi_perf_domain_freq_get() - Get the current frequency of an SCMI perf domain
+ * @dev:  Device attached to an SCMI perf domain genpd
+ * @rate: [out] Current frequency in Hz
+ *
+ * Reads the performance level back from firmware (via the fastchannel when
+ * available) and converts it to a frequency. This reflects the real operating
+ * frequency, which the clock rate cache does not track when DVFS goes through
+ * the perf domain.
+ *
+ * Returns 0 on success, or negative error.
+ */
+int scmi_perf_domain_freq_get(struct device *dev, unsigned long *rate)
+{
+	struct generic_pm_domain *genpd;
+	struct scmi_perf_domain *pd;
+
+	if (!dev || !dev->pm_domain)
+		return -ENODEV;
+
+	genpd = pd_to_genpd(dev->pm_domain);
+	if (IS_ERR(genpd) ||
+	    genpd->set_performance_state != scmi_pd_set_perf_state)
+		return -ENODEV;
+
+	pd = to_scmi_pd(genpd);
+	return pd->perf_ops->freq_get(pd->ph, pd->domain_id, rate, false);
+}
+EXPORT_SYMBOL_GPL(scmi_perf_domain_freq_get);
+
 module_scmi_driver(scmi_perf_domain_driver);
 
 MODULE_AUTHOR("Ulf Hansson <ulf.hansson@linaro.org>");
