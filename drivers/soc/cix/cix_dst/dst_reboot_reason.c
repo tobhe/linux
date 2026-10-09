@@ -6,6 +6,7 @@
 
 #include <linux/arm_sdei.h>
 #include <linux/soc/cix/dst_reboot_reason.h>
+#include <linux/soc/cix/mntn_public_interface.h>
 #include <linux/io.h>
 #include <linux/delay.h>
 #include <asm/barrier.h>

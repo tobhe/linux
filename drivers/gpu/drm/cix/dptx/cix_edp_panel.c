@@ -39,6 +39,7 @@
 
 #include <drm/drm_crtc.h>
 #include <drm/drm_device.h>
+#include <drm/drm_of.h>
 #include <drm/drm_panel.h>
 #include <linux/acpi.h>
 #include <linux/backlight.h>
@@ -628,9 +629,10 @@ static int cix_edp_panel_probe(struct device *dev, const struct panel_desc *desc
 
 	dev_info(dev, "%s, begin\n", __func__);
 
-	panel = devm_kzalloc(dev, sizeof(*panel), GFP_KERNEL);
-	if (!panel)
-		return -ENOMEM;
+	panel = devm_drm_panel_alloc(dev, struct cix_edp_panel, base,
+				     &cix_edp_panel_funcs, DRM_MODE_CONNECTOR_eDP);
+	if (IS_ERR(panel))
+		return PTR_ERR(panel);
 
 	panel->enabled = false;
 	panel->prepared = false;
@@ -670,7 +672,7 @@ static int cix_edp_panel_probe(struct device *dev, const struct panel_desc *desc
 	if (has_acpi_companion(dev)) {
 		err = acpi_drm_get_panel_orientation(dev, &panel->orientation);
 	} else {
-		err = of_drm_get_panel_orientation(dev->of_node, &panel->orientation);
+		err = drm_of_get_panel_orientation(dev->of_node, &panel->orientation);
 	}
 	
 	if (err) {
@@ -689,9 +691,6 @@ static int cix_edp_panel_probe(struct device *dev, const struct panel_desc *desc
 
 	if (desc->bpc != 6 && desc->bpc != 8)
 		dev_warn(dev, "Expected bpc in {6,8} but got: %u\n", desc->bpc);
-
-	drm_panel_init(&panel->base, dev, &cix_edp_panel_funcs,
-		       DRM_MODE_CONNECTOR_eDP);
 
 	if (has_acpi_companion(dev)) {
 		err = drm_panel_acpi_backlight(&panel->base);

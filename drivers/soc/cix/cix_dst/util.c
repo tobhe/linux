@@ -16,6 +16,7 @@
  */
 #include <linux/mm.h>
 #include <linux/printk.h>
+#include <linux/string.h>
 #include <linux/file.h>
 #include <linux/namei.h>
 #include <linux/io.h>
@@ -689,15 +690,11 @@ int get_kernel_build_time(char *blddt, int dtlen, char *bldtm, int tmlen)
 	/* Using fixed values instead of __DATE__/__TIME__ to avoid
 	 * reproducible build warnings.
 	 */
-	if (blddt && dtlen > 0) {
-		strncpy(blddt, "Jan 01 2025", dtlen - 1);
-		blddt[dtlen - 1] = '\0';
-	}
+	if (blddt && dtlen > 0)
+		strscpy(blddt, "Jan 01 2025", dtlen);
 
-	if (bldtm && tmlen > 0) {
-		strncpy(bldtm, "00:00:00", tmlen - 1);
-		bldtm[tmlen - 1] = '\0';
-	}
+	if (bldtm && tmlen > 0)
+		strscpy(bldtm, "00:00:00", tmlen);
 
 	return 0;
 }
