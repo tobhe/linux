@@ -4,6 +4,7 @@
  * ALL RIGHTS RESERVED
  *
  */
+#include <drm/drm_damage_helper.h>
 #include <drm/drm_device.h>
 #include <drm/drm_fb_dma_helper.h>
 #include <drm/drm_gem.h>
@@ -38,6 +39,7 @@ static int linlondp_fb_create_handle(struct drm_framebuffer *fb,
 static const struct drm_framebuffer_funcs linlondp_fb_funcs = {
 	.destroy = linlondp_fb_destroy,
 	.create_handle = linlondp_fb_create_handle,
+	.dirty = drm_atomic_helper_dirtyfb,
 };
 
 static int linlondp_fb_afbc_size_check(struct linlondp_fb *kfb,
