@@ -1,3 +1,10 @@
+linux-qcom-x1e (7.3.0-30.30) stonking; urgency=medium
+
+  [ Oleg Keri ]
+  * V2: soundwire: qcom: disable the interrupt before gating the clock
+
+ -- Tobias Heider <tobias.heider@canonical.com>  Mon, 26 Oct 2026 02:26:56 +0100
+
 linux-qcom-x1e (7.3.0-29.29) stonking; urgency=medium
 
   [ Dale Whinham ]
